@@ -6,6 +6,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
 import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import {Divider} from '@astryxdesign/core/Divider';
+import {Grid} from '@astryxdesign/core/Grid';
 import {Heading} from '@astryxdesign/core/Heading';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Icon} from '@astryxdesign/core/Icon';
@@ -54,7 +55,7 @@ export function Preview() {
       <VStack gap={2}>
         <Heading level={1}>The quick brown fox</Heading>
         <Text type="large" color="secondary">
-          A live preview of common components. Every change on the left shows up here.
+          A live preview of common components. Every change you make shows up here instantly.
         </Text>
       </VStack>
 
@@ -134,7 +135,7 @@ export function Preview() {
       </Section>
 
       <Section title="Cards">
-        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--spacing-4)'}}>
+        <Grid columns={{minWidth: 220}} gap={4} align="start">
           <Card elevation="low">
             <VStack gap={3}>
               <HStack gap={3}>
@@ -161,7 +162,7 @@ export function Preview() {
               <Text color="secondary">Shadows and corner radius come from the theme.</Text>
             </VStack>
           </Card>
-        </div>
+        </Grid>
       </Section>
 
       <Section title="Table">

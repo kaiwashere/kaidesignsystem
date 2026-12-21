@@ -43,7 +43,8 @@
     "site:deploy": "npm run site:build && wrangler deploy"
   },
   "dependencies": {
-    "@astryxdesign/theme-neutral": "^0.7.31"
+    "@astryxdesign/theme-neutral": "^0.7.31",
+    "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
     "@astryxdesign/core": "^0.7.31",
