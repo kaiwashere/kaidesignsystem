@@ -18,7 +18,7 @@ import {Preview} from './Preview';
 import {Welcome, shouldShowWelcome} from './Welcome';
 import {buildTheme} from './buildTheme';
 import {loadFonts} from './fonts';
-import {DEFAULTS, decodeSettings, encodeSettings, type Settings} from './settings';
+import {DEFAULTS, decodeSettings, encodeSettings, type Settings} from '../../src/settings';
 
 type View = 'light' | 'dark' | 'split';
 

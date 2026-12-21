@@ -8,12 +8,24 @@ supplies the theme that makes it look like mine. Upgrading Astryx is a version b
 
 ## Change the look
 
-1. Edit **`src/brand.ts`**: accent, page background, fonts, type scale, corner radius, motion.
-2. If you changed fonts, update the Google Fonts URL in **`fonts.css`**.
-3. For component-specific tweaks (e.g. pill buttons), use `components` in `src/kaiTheme.ts`.
-   `npx astryx component Button --detail full` lists what each component exposes.
-4. `npm run dev` opens the preview: light and dark side by side, hot-reloading.
-5. `npm run build`, commit (including `dist/`), and tag a version.
+The brand is designed visually at **[ui.kaileow.com](https://ui.kaileow.com)** and stored as a link.
+`src/brand.ts` holds the current one (`BRAND_LINK`); open it to see and tweak the live theme.
+
+1. Open `BRAND_LINK`, adjust anything, and copy the new link.
+2. Import it. This rewrites `src/brand.ts` and `fonts.css`:
+   ```bash
+   npm run brand:import -- "https://ui.kaileow.com/#1...."
+   ```
+3. `npm run build`, check `npm run dev`, then commit (including `dist/`) and tag a version.
+
+The package and the customizer build the theme with the same code (`src/themeFromSettings.ts`),
+so sites look exactly like the customizer did. For component-specific tweaks beyond the
+customizer's controls, add `components` overrides in `src/kaiTheme.ts`
+(`npx astryx component Button --detail full` lists what each component exposes).
+
+**Accessibility:** a light accent (like orange) can't be read as text. The builder keeps the
+exact accent for fills such as buttons, and derives a darker shade of the same hue for
+`--color-text-accent` (links, accent copy) so it meets WCAG AA 4.5:1.
 
 ## What gets shipped
 

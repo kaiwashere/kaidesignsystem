@@ -1,42 +1,36 @@
 /**
- * Kai brand values: the ONLY file you should need to edit to restyle every site.
+ * Kai brand: the one source of truth for how every site looks.
  *
- * Every value below is a placeholder (close to Astryx's neutral defaults) until
- * the real brand is filled in. Colors take a single hex for both modes or a
- * [light, dark] pair.
+ * Designed at, and still editable at:
+ * https://ui.kaileow.com/#1.eyJhIjoiI0ZCN0MwMCIsIkEiOiIjRkZBNTdEIiwiZyI6Indhcm0iLCJjIjoiaGlnaCIsImYiOiJJQk0gUGxleCBTYW5zIiwiaCI6IkZyYXVuY2VzIiwibSI6IklCTSBQbGV4IE1vbm8iLCJ3IjoiYm9sZCIsInIiOjEuMjc1LCJvIjo2LCJPIjowLjc1LCJrIjoiZXhwcmVzc2l2ZSJ9
+ *
+ * To change it: open that link, adjust, copy the new link, then run
+ *   npm run brand:import -- "<link>" && npm run build
+ * Editing values here by hand works too; the link above will then be stale.
  */
-export const brand = {
-  /** Primary brand color (buttons, links, focus rings). */
-  accent: ['#0064E0', '#3B8BFF'] as [string, string],
-  /** Text/icon color that sits on top of the accent fill. */
-  onAccent: ['#FFFFFF', '#FFFFFF'] as [string, string],
-  /** Page background. */
-  body: ['#F7F7F8', '#111112'] as [string, string],
+import type {Settings} from './settings';
 
-  /** Grey temperature for the generated neutral ramp. */
-  neutralStyle: 'neutral' as 'warm' | 'cool' | 'neutral',
+export const BRAND_LINK = 'https://ui.kaileow.com/#1.eyJhIjoiI0ZCN0MwMCIsIkEiOiIjRkZBNTdEIiwiZyI6Indhcm0iLCJjIjoiaGlnaCIsImYiOiJJQk0gUGxleCBTYW5zIiwiaCI6IkZyYXVuY2VzIiwibSI6IklCTSBQbGV4IE1vbm8iLCJ3IjoiYm9sZCIsInIiOjEuMjc1LCJvIjo2LCJPIjowLjc1LCJrIjoiZXhwcmVzc2l2ZSJ9';
 
-  fonts: {
-    body: {
-      family: 'Inter',
-      fallbacks: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    },
-    heading: {
-      family: 'Inter',
-      fallbacks: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    },
-    code: {
-      family: 'JetBrains Mono',
-      fallbacks: '"SF Mono", ui-monospace, Menlo, monospace',
-    },
-  },
-
-  /** Type scale: base px and step ratio (1.125 dense, 1.2 default, 1.333 dramatic). */
-  typeScale: {base: 16, ratio: 1.2},
-
-  /** Corner rounding: base px x multiplier (0 = square, 2 = very soft). */
-  radius: {base: 4, multiplier: 1.5},
-
-  /** Motion tempo: 0.75 quickest, 1 default, 1.5 slowest. */
-  motion: {tempo: 1, character: 'standard' as 'crisp' | 'standard' | 'expressive'},
-} as const;
+export const brand: Settings = {
+  name: 'My theme',
+  accentLight: '#FB7C00',
+  accentDark: '#FFA57D',
+  bodyLight: '',
+  bodyDark: '',
+  tintNeutrals: true,
+  greyHue: 'neutral',
+  neutralStyle: 'warm',
+  contrast: 'high',
+  bodyFont: 'IBM Plex Sans',
+  headingFont: 'Fraunces',
+  codeFont: 'IBM Plex Mono',
+  headingWeight: 'bold',
+  typeBase: 16,
+  typeRatio: 1.275,
+  radiusBase: 6,
+  radiusMultiplier: 0.75,
+  tempo: 1,
+  character: 'expressive',
+  buttonShape: 'default',
+};

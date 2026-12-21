@@ -3,7 +3,7 @@ import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {VStack} from '@astryxdesign/core/VStack';
-import type {Settings} from './settings';
+import type {Settings} from '../../src/settings';
 import {exportThemeCode} from './exportCode';
 
 export function ExportDialog({

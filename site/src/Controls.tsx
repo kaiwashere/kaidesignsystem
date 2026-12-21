@@ -7,10 +7,10 @@ import {Switch} from '@astryxdesign/core/Switch';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {VStack} from '@astryxdesign/core/VStack';
-import type {Settings} from './settings';
+import type {Settings} from '../../src/settings';
 import {MONO, SANS, SERIF} from './fonts';
 import {Palette, Shapes, Type, Wind} from 'lucide-react';
-import {isHex} from './color';
+import {isHex} from '../../src/color';
 
 type Update = <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 
