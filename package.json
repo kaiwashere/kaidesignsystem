@@ -39,7 +39,8 @@
     "dev": "vite --config preview/vite.config.ts",
     "preview:build": "vite build --config preview/vite.config.ts",
     "site:dev": "vite --config site/vite.config.ts",
-    "site:build": "vite build --config site/vite.config.ts"
+    "site:build": "vite build --config site/vite.config.ts",
+    "site:deploy": "npm run site:build && wrangler deploy"
   },
   "dependencies": {
     "@astryxdesign/theme-neutral": "^0.7.31"
@@ -59,6 +60,7 @@
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
   }
 }

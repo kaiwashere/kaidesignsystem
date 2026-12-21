@@ -1,0 +1,13 @@
+// Deploys the ui.kaileow.com theme customizer (site/) as a static-assets Worker.
+// Build first: npm run site:build   Then: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ui-kaileow",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site/dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{"pattern": "ui.kaileow.com", "custom_domain": true}],
+  "observability": {"enabled": true}
+}

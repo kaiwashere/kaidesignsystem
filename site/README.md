@@ -43,5 +43,12 @@ The build lands in `site/dist/`.
 
 ## Deploy
 
-Any static host. Build command `npm run site:build`, output directory `site/dist`,
-Node 22. Then point a `ui` CNAME record at the host.
+Hosted on Cloudflare as a static-assets Worker (`wrangler.jsonc` at the repo root),
+on the custom domain `ui.kaileow.com`. From the repo root, logged in to wrangler:
+
+```bash
+npm run site:deploy
+```
+
+That builds `site/dist` and runs `wrangler deploy`, which uploads the files and keeps
+the `ui.kaileow.com` custom domain (and its DNS record) attached.
