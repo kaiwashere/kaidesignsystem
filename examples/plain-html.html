@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  Using the Kai theme on a site that is NOT React 19 (static HTML, Astro,
+  Vue, WordPress, older React...). You get every design token as a CSS
+  variable; Astryx's React components are not available.
+
+  1. Load the fonts and kai.standalone.css (Astryx base tokens + Kai theme).
+  2. Put data-astryx-theme="kai" on <html>.
+  3. Optional: data-theme="light" | "dark" to force a mode (default follows the OS).
+-->
+<html lang="en" data-astryx-theme="kai">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai theme: plain HTML</title>
+    <link rel="stylesheet" href="../fonts.css" />
+    <link rel="stylesheet" href="../dist/kai.standalone.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--spacing-8);
+        background: var(--color-background-body);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-body);
+      }
+      .card {
+        display: grid;
+        gap: var(--spacing-3);
+        max-width: 480px;
+        padding: var(--spacing-6);
+        background: var(--color-background-card);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-container);
+        box-shadow: var(--shadow-low);
+      }
+      .btn {
+        font: inherit;
+        font-weight: var(--font-weight-semibold);
+        height: var(--size-element-md);
+        padding: 0 var(--spacing-4);
+        border: 0;
+        border-radius: var(--radius-element);
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        cursor: pointer;
+      }
+      .btn:focus-visible {
+        outline: var(--focus-outline-width) solid var(--focus-outline-color);
+        outline-offset: var(--focus-outline-offset);
+      }
+      a { color: var(--color-accent); }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Plain HTML site</h1>
+      <p>Headings, paragraphs and these styles all come from the Kai theme tokens. <a href="#">A link</a>.</p>
+      <button class="btn">Call to action</button>
+    </div>
+  </body>
+</html>
