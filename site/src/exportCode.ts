@@ -1,6 +1,6 @@
-import type {Settings} from './settings';
+import type {Settings} from '../../src/settings';
 import {fallbacksFor, googleFontsUrl} from './fonts';
-import {onColor} from './color';
+import {REFERENCE_BG, onColor, readableOn} from '../../src/color';
 import {GREY_SEEDS} from './buildTheme';
 
 /** A ready-to-paste defineTheme() file for these settings. */
@@ -38,6 +38,8 @@ export const ${camel}Theme = defineTheme({
   tokens: {
     '--color-accent': ['${s.accentLight}', '${s.accentDark}'],
     '--color-on-accent': ['${onColor(s.accentLight)}', '${onColor(s.accentDark)}'],${body}
+    // Accent as text, adjusted to meet 4.5:1 where the raw accent can't.
+    '--color-text-accent': ['${readableOn(s.accentLight, s.bodyLight || REFERENCE_BG.light)}', '${readableOn(s.accentDark, s.bodyDark || REFERENCE_BG.dark)}'],
     '--focus-outline-color': 'var(--color-accent)',
   },${components}
 });
