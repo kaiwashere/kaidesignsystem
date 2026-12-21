@@ -26,6 +26,11 @@ supplies the theme that makes it look like mine. Upgrading Astryx is a version b
 
 See **[docs/ADOPTING.md](docs/ADOPTING.md)** for how to add it to a site.
 
+## Theme customizer (ui.kaileow.com)
+
+`site/` is a public web app for designing a theme visually and sharing it as a link.
+See [site/README.md](site/README.md).
+
 ## Scripts
 
 | Command | What it does |
@@ -33,6 +38,8 @@ See **[docs/ADOPTING.md](docs/ADOPTING.md)** for how to add it to a site.
 | `npm run dev` | Preview app at localhost:5173 |
 | `npm run build` | Compile theme CSS/JS, source types, and standalone CSS into `dist/` |
 | `npm run check` | Fail if `dist/` is stale or types break (runs in CI) |
+| `npm run site:dev` | Theme customizer at localhost:5173 |
+| `npm run site:build` | Build the customizer into `site/dist/` |
 
 ## Upgrading Astryx
 
