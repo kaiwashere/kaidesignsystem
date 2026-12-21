@@ -1,0 +1,66 @@
+{
+  "name": "@kaiwashere/theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kai's Astryx theme: one theme package shared by every site.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./built": {
+      "types": "./dist/kai.d.ts",
+      "default": "./dist/kai.js"
+    },
+    "./theme.css": "./dist/kai.css",
+    "./standalone.css": "./dist/kai.standalone.css",
+    "./fonts.css": "./fonts.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "fonts.css"
+  ],
+  "scripts": {
+    "build": "npm run build:theme && npm run build:source && npm run build:standalone",
+    "build:theme": "astryx theme build src/kaiTheme.ts -o dist/kai.css",
+    "build:source": "tsup",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "check": "astryx theme build src/kaiTheme.ts -o dist/kai.css --check && tsc",
+    "dev": "vite --config preview/vite.config.ts",
+    "preview:build": "vite build --config preview/vite.config.ts",
+    "site:dev": "vite --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts",
+    "site:deploy": "npm run site:build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astryxdesign/theme-neutral": "^0.7.31"
+  },
+  "peerDependencies": {
+    "@astryxdesign/core": "^0.7.31",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.31",
+    "@astryxdesign/core": "^0.7.31",
+    "@stylexjs/stylex": "^0.19.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}

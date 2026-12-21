@@ -1,0 +1,6 @@
+node_modules/
+preview/dist/
+*.log
+.DS_Store
+site/dist/
+.wrangler/
