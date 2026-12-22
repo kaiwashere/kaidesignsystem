@@ -16,7 +16,8 @@ The brand is designed visually at **[ui.kaileow.com](https://ui.kaileow.com)** a
    ```bash
    npm run brand:import -- "https://ui.kaileow.com/#1...."
    ```
-3. `npm run build`, check `npm run dev`, then commit (including `dist/`) and tag a version.
+3. `npm run build`, check `npm run dev`, then commit (including `dist/`).
+4. Merge to `main`: **this restyles every site** within minutes.
 
 The package and the customizer build the theme with the same code (`src/themeFromSettings.ts`),
 so sites look exactly like the customizer did. For component-specific tweaks beyond the
@@ -27,16 +28,22 @@ customizer's controls, add `components` overrides in `src/kaiTheme.ts`
 exact accent for fills such as buttons, and derives a darker shade of the same hue for
 `--color-text-accent` (links, accent copy) so it meets WCAG AA 4.5:1.
 
-## What gets shipped
+## How sites get the theme: live
 
-| Export | Use it for |
+Every site loads the theme at runtime from **`https://ui.kaileow.com/theme/*`**. Merging a theme
+change to `main` republishes it (`.github/workflows/deploy.yml`, after CI), and **every site updates
+on its next page load, with no rebuild of the sites**. Revert the commit to roll back.
+
+| Live file | Use it for |
 | --- | --- |
-| `@kaiwashere/theme/built` + `@kaiwashere/theme/theme.css` | React 19 sites (production, SSR-safe) |
-| `@kaiwashere/theme` | The theme source object (dev, or to extend it again) |
-| `@kaiwashere/theme/standalone.css` | Any non-React-19 site: all tokens as CSS variables in one file |
-| `@kaiwashere/theme/fonts.css` | Loads the brand fonts |
+| `/theme/kai.css` | React 19 sites (with `@astryxdesign/core` + `<Theme theme={kaiTheme}>`) |
+| `/theme/kai.standalone.css` | Any other site: all tokens as CSS variables |
+| `/theme/fonts.css` | The brand fonts |
+| `/theme/manifest.json` | What's live right now |
 
-See **[docs/ADOPTING.md](docs/ADOPTING.md)** for how to add it to a site.
+The package (`@kaiwashere/theme`, installed from a git tag) still provides the theme object and is
+what React sites pin for components. See **[docs/ADOPTING.md](docs/ADOPTING.md)** for setup, and
+`AGENTS.md` for the rules agents follow in this repo.
 
 ## Theme customizer (ui.kaileow.com)
 
