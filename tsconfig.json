@@ -10,5 +10,5 @@
     "esModuleInterop": true,
     "noEmit": true
   },
-  "include": ["src", "preview/src", "site/src"]
+  "include": ["src", "preview/src", "site/src", "examples/react-live-theme/src"]
 }

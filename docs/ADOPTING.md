@@ -1,67 +1,84 @@
 # Adding the Kai theme to a site
 
-## 1. Install
+Every site loads the Kai theme **live** from ui.kaileow.com. When the theme changes in this repo
+and merges to `main`, every site shows the new design on its next page load, with no rebuild or
+redeploy of the site. (Browsers may keep the old file for up to 5 minutes.)
 
-The package is installed straight from this GitHub repo (`dist/` is committed). Pin a tag:
+| Live URL | What it is | Who loads it |
+| --- | --- | --- |
+| `https://ui.kaileow.com/theme/kai.css` | The theme: tokens + component overrides | React 19 sites (they ship Astryx's base CSS themselves) |
+| `https://ui.kaileow.com/theme/kai.standalone.css` | Astryx reset + base + theme in one file | Every other site |
+| `https://ui.kaileow.com/theme/fonts.css` | The brand fonts | Every site |
+| `https://ui.kaileow.com/theme/manifest.json` | What is live right now (versions, `brandLink`) | Humans and agents |
+
+## React 19 sites: Astryx components + live look
 
 ```bash
-npm i github:kaiwashere/kaidesignsystem#v0.1.0
+npm i @astryxdesign/core @stylexjs/stylex github:kaiwashere/kaidesignsystem#v0.2.0
 ```
 
-The repo is private, so the machine or CI doing the install needs GitHub access
-(SSH key or a token). Later we can publish to GitHub Packages or npm instead.
+In the HTML `<head>` (in Next.js: `app/layout.tsx`):
 
-## 2a. React 19 sites: full Astryx components
-
-```bash
-npm i @astryxdesign/core @stylexjs/stylex
+```html
+<link rel="stylesheet" href="https://ui.kaileow.com/theme/fonts.css" />
+<link rel="stylesheet" href="https://ui.kaileow.com/theme/kai.css" />
 ```
 
-In the app entry (e.g. `main.tsx`, or `app/layout.tsx` in Next.js):
+In the app entry:
 
 ```tsx
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import '@kaiwashere/theme/theme.css';
-import '@kaiwashere/theme/fonts.css';
 import {Theme} from '@astryxdesign/core/theme';
 import {kaiTheme} from '@kaiwashere/theme/built';
+// Do NOT also import '@kaiwashere/theme/theme.css': that would be a frozen copy
+// that can override the live one.
 
 export function Root({children}) {
   return <Theme theme={kaiTheme} mode="system">{children}</Theme>;
 }
 ```
 
-Then build with Astryx components (`import {Button} from '@astryxdesign/core/Button'`).
-Run `npx @astryxdesign/cli init` in the site once so AI agents there know Astryx too.
+The pinned package only provides the components and the theme's name and icons. The look comes
+from the live CSS. Working example: `examples/react-live-theme/`. Run `npx @astryxdesign/cli init`
+in the site once so agents there know Astryx.
 
-## 2b. Any other site: CSS variables only
+## Any other site: CSS variables, live
 
-Static HTML, Astro, Vue, Svelte, WordPress, React older than 19, etc.
-Astryx components won't run here, but every design token will.
+Static HTML, Astro, Vue, Svelte, WordPress, React older than 19, etc. No install needed.
 
 ```html
 <html data-astryx-theme="kai">
   <head>
-    <link rel="stylesheet" href="node_modules/@kaiwashere/theme/fonts.css" />
-    <link rel="stylesheet" href="node_modules/@kaiwashere/theme/dist/kai.standalone.css" />
+    <link rel="stylesheet" href="https://ui.kaileow.com/theme/fonts.css" />
+    <link rel="stylesheet" href="https://ui.kaileow.com/theme/kai.standalone.css" />
   </head>
 ```
 
-Or with a bundler: `import '@kaiwashere/theme/standalone.css'`.
-
-Then style with the tokens: `var(--color-accent)`, `var(--color-background-body)`,
-`var(--color-text-primary)`, `var(--spacing-4)`, `var(--radius-element)`,
-`var(--font-family-heading)`, and so on. See `examples/plain-html.html`.
+Style with the tokens: `var(--color-accent)`, `var(--color-text-accent)` (accent as readable text),
+`var(--color-background-body)`, `var(--color-text-primary)`, `var(--spacing-4)`,
+`var(--radius-element)`, `var(--font-family-heading)`, and so on. Never hard-code colors or fonts,
+or that part of the site won't follow theme updates. Example: `examples/plain-html-live.html`.
 Color mode follows the OS; set `data-theme="light"` or `"dark"` on `<html>` to force one.
 
-## 3. Migrating an existing site
+## Tell the site's agents
 
-1. Install as above and add the stylesheets.
+Paste [`docs/SITE_AGENT_NOTE.md`](SITE_AGENT_NOTE.md) into the site repo's `AGENTS.md` (and make sure
+its `CLAUDE.md` loads it, e.g. a line `@AGENTS.md`). It tells coding agents working on that site
+where its look comes from.
+
+## Migrating an existing site
+
+1. Add the live stylesheets (and, on React 19, the package + `<Theme>`).
 2. Replace hard-coded colors, fonts, radii and spacing with the tokens.
 3. On React 19 sites, swap hand-built buttons, inputs, cards, etc. for Astryx components.
 4. Check light and dark mode.
 
-## Staying in sync
+## Trade-offs to know
 
-When the theme changes here, bump the tag in each site (`npm i github:kaiwashere/kaidesignsystem#v0.2.0`).
+- **One change, every site.** That's the point, but a mistake also reaches every site. Theme
+  changes deploy only after CI passes, and reverting the commit on `main` rolls every site back.
+- **Not live:** components, component variants and the Astryx core version come from each site's
+  pinned package. Bump the tag (`#v0.3.0`) for those.
+- **Offline or blocked ui.kaileow.com:** the site renders with Astryx defaults (unbranded) until it
+  loads again.

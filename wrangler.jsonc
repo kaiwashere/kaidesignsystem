@@ -1,5 +1,7 @@
 // Deploys the ui.kaileow.com theme customizer (site/) as a static-assets Worker.
-// Build first: npm run site:build   Then: npx wrangler deploy
+// It also serves the LIVE THEME at /theme/* that all of Kai's sites load (see AGENTS.md).
+// Deployed automatically by .github/workflows/deploy.yml on every push to main.
+// Manual: npm run site:deploy
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ui-kaileow",

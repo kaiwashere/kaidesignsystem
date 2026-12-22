@@ -35,11 +35,11 @@
     "build:theme": "astryx theme build src/kaiTheme.ts -o dist/kai.css",
     "build:source": "tsup",
     "build:standalone": "node scripts/build-standalone.mjs",
-    "check": "astryx theme build src/kaiTheme.ts -o dist/kai.css --check && tsc",
+    "check": "astryx theme build src/kaiTheme.ts -o dist/kai.css --check && node scripts/build-standalone.mjs --check && tsc",
     "dev": "vite --config preview/vite.config.ts",
     "preview:build": "vite build --config preview/vite.config.ts",
     "site:dev": "vite --config site/vite.config.ts",
-    "site:build": "vite build --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts && node scripts/publish-live-theme.mjs",
     "site:deploy": "npm run site:build && wrangler deploy",
     "brand:import": "node scripts/import-brand.ts"
   },

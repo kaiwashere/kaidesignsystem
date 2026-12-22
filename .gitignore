@@ -4,3 +4,4 @@ preview/dist/
 .DS_Store
 site/dist/
 .wrangler/
+examples/react-live-theme/dist/
